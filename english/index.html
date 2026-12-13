@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LaunchPad — Mobile App Concept</title>
+    <style>
+      :root {
+        --green: #43a047;
+        --green-dark: #2e7d32;
+        --green-soft: #edf7ed;
+        --text: #1f2933;
+        --muted: #616e7c;
+        --bg: #ffffff;
+        --bg-alt: #f8faf9;
+        --border: #e4e7eb;
+        --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        --radius: 12px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial,
+          sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.55;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 68px;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .logo {
+        font-weight: 800;
+        font-size: 1.25rem;
+        color: var(--text);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .logo-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--green);
+        display: inline-block;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-weight: 500;
+      }
+
+      nav a:hover {
+        color: var(--text);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.92rem;
+        text-decoration: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+
+      .btn-primary {
+        background: var(--green);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--green-dark);
+      }
+
+      .btn-outline {
+        background: #fff;
+        color: var(--text);
+        border-color: var(--border);
+      }
+
+      .btn-outline:hover {
+        border-color: var(--green);
+        color: var(--green-dark);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 56px 0 64px;
+        background: linear-gradient(180deg, #ffffff 0%, #f6fbf6 100%);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 36px;
+        align-items: center;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        background: var(--green-soft);
+        color: var(--green-dark);
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 999px;
+        margin-bottom: 14px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4vw, 3.1rem);
+        line-height: 1.15;
+        margin-bottom: 16px;
+        letter-spacing: -0.02em;
+      }
+
+      h1 span {
+        color: var(--green);
+      }
+
+      .hero p {
+        color: var(--muted);
+        font-size: 1.02rem;
+        margin-bottom: 24px;
+        max-width: 520px;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      /* Phone Mockup */
+      .phone-frame {
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto;
+        background: #111827;
+        border-radius: 34px;
+        padding: 12px;
+        box-shadow: 0 22px 50px rgba(17, 24, 39, 0.18);
+      }
+
+      .phone-screen {
+        background: #fff;
+        border-radius: 24px;
+        padding: 18px;
+        overflow: hidden;
+      }
+
+      .phone-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+
+      .pill-green {
+        background: var(--green-soft);
+        color: var(--green-dark);
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.72rem;
+      }
+
+      .mini-card {
+        background: var(--bg-alt);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 10px;
+      }
+
+      .mini-card strong {
+        display: block;
+        font-size: 0.9rem;
+        margin-bottom: 4px;
+      }
+
+      .mini-card span {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .progress-bar {
+        height: 8px;
+        background: #e5e7eb;
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 8px;
+      }
+
+      .progress-fill {
+        width: 72%;
+        height: 100%;
+        background: var(--green);
+      }
+
+      /* Sections */
+      section {
+        padding: 64px 0;
+      }
+
+      .section-alt {
+        background: var(--bg-alt);
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .section-title h2 {
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        margin-bottom: 8px;
+      }
+
+      .section-title p {
+        color: var(--muted);
+        max-width: 580px;
+        margin: 0 auto;
+      }
+
+      /* Features Grid */
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+
+      .card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+
+      .card h3 {
+        font-size: 1.05rem;
+        margin-bottom: 8px;
+      }
+
+      .card p {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      /* Showcase Grid */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+
+      .showcase-box {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .preview-thumb {
+        height: 150px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #e8f5e9 0%, #f3f6f9 100%);
+        border: 1px dashed #b7dfc0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--green-dark);
+        font-weight: 700;
+        margin-bottom: 14px;
+        text-align: center;
+        padding: 12px;
+      }
+
+      .showcase-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 8px;
+      }
+
+      .showcase-footer span {
+        color: var(--muted);
+        font-size: 0.85rem;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+
+      /* Testimonials */
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .stars {
+        color: #f59e0b;
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+      }
+
+      .quote-title {
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      .author {
+        margin-top: 14px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      /* Pricing */
+      .pricing-card {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .price {
+        font-size: 2rem;
+        font-weight: 800;
+        margin: 12px 0 18px;
+        color: var(--text);
+      }
+
+      .price span {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .feature-list {
+        list-style: none;
+        text-align: left;
+        margin-bottom: 22px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .feature-list li {
+        padding: 6px 0;
+        border-bottom: 1px solid #f1f5f9;
+      }
+
+      /* CTA Banner */
+      .cta-banner {
+        text-align: center;
+        padding: 60px 20px;
+        background: var(--bg-alt);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .cta-banner h2 {
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+        margin-bottom: 16px;
+      }
+
+      /* Footer */
+      footer {
+        padding: 48px 0 32px;
+        background: #fff;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+        gap: 28px;
+        margin-bottom: 24px;
+      }
+
+      footer h4 {
+        margin-bottom: 12px;
+        font-size: 0.95rem;
+      }
+
+      footer ul {
+        list-style: none;
+      }
+
+      footer li {
+        margin-bottom: 8px;
+      }
+
+      footer a {
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .subscribe-box {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .subscribe-box input {
+        flex: 1;
+        padding: 9px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 0.88rem;
+      }
+
+      .status-note {
+        margin-top: 10px;
+        font-size: 0.85rem;
+        color: var(--green-dark);
+        min-height: 20px;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .hero-grid,
+        .grid-4,
+        .grid-3,
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .grid-4,
+        .grid-3,
+        .grid-2,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        nav {
+          gap: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav-wrap">
+        <a href="#top" class="logo">
+          <span class="logo-dot"></span>
+          <span>LaunchPad</span>
+        </a>
+        <nav>
+          <a href="#top">Home</a>
+          <a href="#features">Features</a>
+          <a href="#showcase">Showcase</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#cta" class="btn btn-primary">Get Started</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="hero-badge">MOBILE IDEA &amp; PROJECT PLANNER</span>
+            <h1>Launch Your <span>App Idea</span> Fast</h1>
+            <p>
+              Turn your idea into a clear plan with ready-made templates,
+              step-by-step daily tasks, and quick feedback — right from your
+              phone.
+            </p>
+            <div class="hero-actions">
+              <a href="#pricing" class="btn btn-primary">Start Now</a>
+              <a href="#features" class="btn btn-outline">How It Works</a>
+            </div>
+          </div>
+
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-top">
+                <strong>LaunchPad Mobile</strong>
+                <span class="pill-green">Active Sprint</span>
+              </div>
+              <div class="mini-card">
+                <strong>1. Pick App Template</strong>
+                <span>Study Planner / Habit Tracker / Portfolio</span>
+              </div>
+              <div class="mini-card">
+                <strong>2. Daily Milestone Progress</strong>
+                <span>3 of 4 setup tasks completed</span>
+                <div class="progress-bar">
+                  <div class="progress-fill"></div>
+                </div>
+              </div>
+              <div class="mini-card">
+                <strong>3. Estimated Build Time</strong>
+                <span>6 hours • Ready for demo preview</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section-alt">
+        <div class="container">
+          <div class="section-title">
+            <h2>Main Features</h2>
+            <p>
+              Everything students and beginners need to organize a project
+              without overthinking.
+            </p>
+          </div>
+          <div class="grid-4">
+            <article class="card">
+              <h3>Idea Templates</h3>
+              <p>
+                Browse ready-made structures for study projects, portfolios, and
+                mini-apps.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Task Roadmap</h3>
+              <p>
+                Break your project into simple daily steps and track your
+                progress.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Time &amp; Cost Plan</h3>
+              <p>
+                Estimate required hours and resources before you start building.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Quick Feedback</h3>
+              <p>
+                Share your draft link and get practical tips from mentors or
+                peers.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="showcase">
+        <div class="container">
+          <div class="section-title">
+            <h2>App Templates &amp; Examples</h2>
+            <p>
+              Start with a structured layout and customize it for your own
+              topic.
+            </p>
+          </div>
+          <div class="grid-2">
+            <article class="showcase-box">
+              <div class="preview-thumb">Study &amp; Exam Planner Screen</div>
+              <h3>Study &amp; Exam Planner</h3>
+              <div class="showcase-footer">
+                <button
+                  class="btn btn-outline"
+                  onclick="
+                    showInfo(
+                      'Study & Exam Planner: helps schedule daily revision blocks and mock tests.',
+                    )
+                  "
+                >
+                  Use Template
+                </button>
+                <span
+                  onclick="
+                    showInfo(
+                      'Includes weekly topic checklist and deadline reminders.',
+                    )
+                  "
+                  >View Details</span
+                >
+              </div>
+            </article>
+
+            <article class="showcase-box">
+              <div class="preview-thumb">
+                Workout &amp; Habit Tracker Screen
+              </div>
+              <h3>Workout &amp; Habit Tracker</h3>
+              <div class="showcase-footer">
+                <button
+                  class="btn btn-outline"
+                  onclick="
+                    showInfo(
+                      'Workout & Habit Tracker: tracks sessions, distance, and recovery days.',
+                    )
+                  "
+                >
+                  Use Template
+                </button>
+                <span
+                  onclick="
+                    showInfo(
+                      'Includes simple progress bars and weekly summary.',
+                    )
+                  "
+                  >View Details</span
+                >
+              </div>
+            </article>
+
+            <article class="showcase-box">
+              <div class="preview-thumb">Mini Storefront Screen</div>
+              <h3>Mini Storefront</h3>
+              <div class="showcase-footer">
+                <button
+                  class="btn btn-outline"
+                  onclick="
+                    showInfo(
+                      'Mini Storefront: showcases products, prices, and quick order requests.',
+                    )
+                  "
+                >
+                  Use Template
+                </button>
+                <span
+                  onclick="showInfo('Designed for mobile catalog browsing.')"
+                  >View Details</span
+                >
+              </div>
+            </article>
+
+            <article class="showcase-box">
+              <div class="preview-thumb">Personal Portfolio Screen</div>
+              <h3>Personal Portfolio</h3>
+              <div class="showcase-footer">
+                <button
+                  class="btn btn-outline"
+                  onclick="
+                    showInfo(
+                      'Personal Portfolio: presents projects, skills, and contact links in one screen.',
+                    )
+                  "
+                >
+                  Use Template
+                </button>
+                <span
+                  onclick="
+                    showInfo(
+                      'Great for school presentations and student resumes.',
+                    )
+                  "
+                  >View Details</span
+                >
+              </div>
+            </article>
+          </div>
+          <p
+            id="showcase-note"
+            class="status-note"
+            style="text-align: center; margin-top: 18px"
+          ></p>
+        </div>
+      </section>
+
+      <section id="testimonials" class="section-alt">
+        <div class="container">
+          <div class="section-title">
+            <h2>What Users Say</h2>
+            <p>
+              Feedback from students and first-time creators testing the
+              workflow.
+            </p>
+          </div>
+          <div class="grid-3">
+            <article class="card">
+              <div class="stars">★★★★★</div>
+              <div class="quote-title">Super helpful!</div>
+              <p>
+                "Helped me organize my school project and present it clearly."
+              </p>
+              <div class="author">Amina K.</div>
+            </article>
+            <article class="card">
+              <div class="stars">★★★★★</div>
+              <div class="quote-title">Clear structure!</div>
+              <p>
+                "Great for planning a small app idea without getting stuck at
+                the start."
+              </p>
+              <div class="author">Timur S.</div>
+            </article>
+            <article class="card">
+              <div class="stars">★★★★★</div>
+              <div class="quote-title">Saves time!</div>
+              <p>
+                "Easy to keep tasks and deadlines in one place on my phone."
+              </p>
+              <div class="author">Dana M.</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <div class="container">
+          <div class="section-title">
+            <h2>Simple Plans</h2>
+            <p>
+              Start free and upgrade only if you need extra templates or team
+              sharing.
+            </p>
+          </div>
+          <div class="grid-3">
+            <article class="card pricing-card">
+              <div>
+                <h3>Free</h3>
+                <div class="price">$0 <span>/ forever</span></div>
+                <ul class="feature-list">
+                  <li>• Basic templates</li>
+                  <li>• Daily task list</li>
+                  <li>• Mobile preview</li>
+                  <li>• Progress notes</li>
+                </ul>
+              </div>
+              <button class="btn btn-outline" onclick="showPlan('Free ($0)')">
+                Get Free
+              </button>
+            </article>
+
+            <article
+              class="card pricing-card"
+              style="border-color: var(--green)"
+            >
+              <div>
+                <h3>Student</h3>
+                <div class="price">$5 <span>/ month</span></div>
+                <ul class="feature-list">
+                  <li>• All templates</li>
+                  <li>• Smart roadmap</li>
+                  <li>• Time estimator</li>
+                  <li>• Mentor tips</li>
+                </ul>
+              </div>
+              <button
+                class="btn btn-primary"
+                onclick="showPlan('Student ($5/mo)')"
+              >
+                Start Trial
+              </button>
+            </article>
+
+            <article class="card pricing-card">
+              <div>
+                <h3>Team</h3>
+                <div class="price">$15 <span>/ month</span></div>
+                <ul class="feature-list">
+                  <li>• Shared projects</li>
+                  <li>• Custom branding</li>
+                  <li>• Export &amp; links</li>
+                  <li>• Priority support</li>
+                </ul>
+              </div>
+              <button
+                class="btn btn-outline"
+                onclick="showPlan('Team ($15/mo)')"
+              >
+                Choose Team
+              </button>
+            </article>
+          </div>
+          <p
+            id="plan-note"
+            class="status-note"
+            style="text-align: center; margin-top: 18px"
+          ></p>
+        </div>
+      </section>
+
+      <div id="cta" class="cta-banner">
+        <h2>Ready to launch your next idea?</h2>
+        <a href="#top" class="btn btn-primary">Try LaunchPad</a>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="#top" class="logo" style="margin-bottom: 10px">
+              <span class="logo-dot"></span>
+              <span>LaunchPad</span>
+            </a>
+            <p style="color: var(--muted); font-size: 0.88rem">
+              LaunchPad — build and organize mobile project ideas faster.
+            </p>
+          </div>
+          <div>
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#showcase">Templates</a></li>
+              <li><a href="#testimonials">Reviews</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Project</h4>
+            <ul>
+              <li><a href="#top">Overview</a></li>
+              <li><a href="#cta">Demo</a></li>
+              <li><a href="#pricing">Plans</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Get in touch</h4>
+            <p style="color: var(--muted); font-size: 0.86rem">
+              Leave your email for updates:
+            </p>
+            <form class="subscribe-box" onsubmit="handleSubscribe(event)">
+              <input
+                id="emailInput"
+                type="email"
+                placeholder="Enter your email"
+                required
+              />
+              <button class="btn btn-primary" type="submit">Send</button>
+            </form>
+            <div id="form-note" class="status-note"></div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function showInfo(text) {
+        document.getElementById("showcase-note").textContent = text;
+      }
+
+      function showPlan(planName) {
+        document.getElementById("plan-note").textContent =
+          "Selected plan: " + planName + " (demo preview).";
+      }
+
+      function handleSubscribe(e) {
+        e.preventDefault();
+        const email = document.getElementById("emailInput").value.trim();
+        document.getElementById("form-note").textContent =
+          "Saved demo contact: " + email;
+        e.target.reset();
+      }
+    </script>
+  </body>
+</html>
